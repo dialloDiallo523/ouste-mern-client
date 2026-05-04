@@ -1,38 +1,64 @@
-.App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+ /* Conteneur principal de la Sidebar */
+.sidebar {
+  width: 260px;
+  height: 100vh;
+  background-color: #0f172a; /* Bleu nuit très sombre */
+  color: #f8fafc;
   display: flex;
   flex-direction: column;
+  box-shadow: 4px 0px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Section Logo */
+.logo-section {
+  padding: 30px 20px;
+  text-align: center;
+  border-bottom: 1px solid #1e293b;
+}
+
+.logo-section h2 {
+  color: #38bdf8; /* Bleu clair pour le nom de la boutique */
+  letter-spacing: 1px;
+  font-size: 1.5rem;
+}
+
+/* Navigation */
+.menu-nav {
+  flex: 1;
+  padding: 20px 10px;
+}
+
+.menu-nav ul {
+  list-style: none;
+  padding: 0;
+}
+
+/* Style de chaque lien */
+.nav-item {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  text-decoration: none;
+  color: #94a3b8; /* Gris doux par défaut */
+  padding: 12px 15px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
 }
 
-.App-link {
-  color: #61dafb;
+.icon {
+  font-size: 20px;
+  margin-right: 15px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Effet au survol (Hover) */
+.nav-item:hover {
+  background-color: #1e293b;
+  color: #38bdf8; /* Le texte et l'icône deviennent bleus */
+  transform: translateX(5px); /* Petit décalage vers la droite */
+}
+
+/* Footer (Paramètres) */
+.sidebar-footer {
+  padding: 20px;
+  border-top: 1px solid #1e293b;
 }

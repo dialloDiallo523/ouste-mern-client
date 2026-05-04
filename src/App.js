@@ -24,8 +24,8 @@ const Home = ({ isMobile }) => {
   const [telephone, setTelephone] = useState("");
   const [chargement, setChargement] = useState(true);
 
-  // --- CONFIGURATION URL RENDER ---
-  // Remplacement de l'IP locale par ton lien d'API officiel sur Render
+  // --- CONFIGURATION URL RENDER (MISE À JOUR) ---
+  // Ton API est maintenant branchée sur ton serveur Kori-Nexus en ligne
   const API_URL = "https://kori-nexus-api.onrender.com/api/clients";
 
   useEffect(() => {
@@ -38,7 +38,7 @@ const Home = ({ isMobile }) => {
       setClients(response.data);
       setChargement(false);
     } catch (error) {
-      console.error("Erreur serveur:", error);
+      console.error("Erreur serveur Render:", error);
       setChargement(false);
     }
   };
@@ -51,14 +51,14 @@ const Home = ({ isMobile }) => {
       setNom("");
       setTelephone("");
       fetchClients();
-      alert("Enregistré avec succès !");
+      alert("Client enregistré sur le Cloud !");
     } catch (error) {
-      alert("Erreur : Impossible de contacter le serveur sur Render");
+      alert("Erreur : Impossible de contacter le serveur sur Render. Vérifiez si l'instance est active.");
     }
   };
 
   const supprimerClient = async (id) => {
-    if (window.confirm("Supprimer ce client ?")) {
+    if (window.confirm("Supprimer ce client définitivement ?")) {
       try {
         await axios.delete(`${API_URL}/${id}`);
         fetchClients();
@@ -71,14 +71,17 @@ const Home = ({ isMobile }) => {
   return (
     <div style={{ padding: isMobile ? '15px' : '30px', backgroundColor: '#f9fafb', minHeight: '100vh' }}>
       
-      {/* 1. TITRE ET MESSAGE DU SERVEUR */}
+      {/* 1. TITRE ET ÉTAT DE CONNEXION */}
       <header style={{ marginBottom: '30px' }}>
         <h2 style={{ fontSize: isMobile ? '20px' : '28px', color: '#111827', margin: 0 }}>
           Tableau de bord CORE NEXUS
         </h2>
-        <p style={{ color: '#10b981', fontWeight: 'bold' }}>
-          ● Connecté au serveur Cloud (Render)
-        </p>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '5px' }}>
+            <span style={{ height: '10px', width: '10px', backgroundColor: '#10b981', borderRadius: '50%', display: 'inline-block' }}></span>
+            <p style={{ color: '#10b981', fontWeight: 'bold', margin: 0 }}>
+                Connecté au serveur Cloud (Render)
+            </p>
+        </div>
       </header>
 
       {/* 2. LES CARTES DE STATISTIQUES */}
@@ -128,7 +131,7 @@ const Home = ({ isMobile }) => {
               cursor: 'pointer',
               fontWeight: 'bold'
             }}>
-              Ajouter à la base
+              Ajouter à la base de données
             </button>
           </form>
         </section>
@@ -136,9 +139,9 @@ const Home = ({ isMobile }) => {
         {/* 4. LISTE DES CLIENTS ENREGISTRÉS */}
         <section style={{ background: 'white', padding: '25px', borderRadius: '15px', boxShadow: '0 4px 6px rgba(0,0,0,0.05)' }}>
           <h3 style={{ marginTop: 0, marginBottom: '20px' }}>Derniers Clients ({clients.length})</h3>
-          {chargement ? <p>Chargement...</p> : (
+          {chargement ? <p>Chargement des données depuis Render...</p> : (
             <div style={{ maxHeight: '400px', overflowY: 'auto' }}>
-              {clients.map(client => (
+              {clients.length === 0 ? <p style={{ color: '#6b7280' }}>Aucun client trouvé.</p> : clients.map(client => (
                 <div key={client._id} style={{ 
                   display: 'flex', 
                   justifyContent: 'space-between', 
